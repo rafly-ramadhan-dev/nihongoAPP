@@ -1,4 +1,4 @@
-const C="masu-v1";
+const C="masu-v7";
 self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(["./","index.html","materi.js","manifest.webmanifest","icon-192.png","icon-512.png"]))));
 self.addEventListener("fetch",e=>{
   if(e.request.method!=="GET")return;

@@ -8,21 +8,29 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&display=swap" rel="stylesheet">
 <style>
-:root{--a:#b8321f;--bg:#fbfaf5;--ink:#1c2433;--line:#e3b9a8}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif}
-main{max-width:480px;margin:auto;padding:20px 20px 80px}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--bg);border-top:1px solid var(--line)}
-button{font:inherit;color:inherit;background:none;border:1px solid var(--line);padding:10px 14px;cursor:pointer}
-nav button{flex:1;border:0;border-top:3px solid transparent;height:56px}nav button.on{border-color:var(--a);color:var(--a)}
-button.on{border-color:var(--a);color:var(--a);font-weight:700}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.k{font-family:'Klee One',serif}
-.item{display:flex;gap:14px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);padding:12px 0}
-.item big{font:1.8rem 'Klee One',serif;min-width:64px}
-.soal{font-size:4rem;text-align:center;border:2px solid var(--a);padding:28px 8px;margin:12px 0}
-.ops{display:grid;gap:10px}
-.benar{background:#1d7a4c;color:#fff}.salah{background:#b8321f;color:#fff}
+:root{--a:#206e5c;--bg:#f4f7f6;--ink:#14201d;--card:#fff;--mut:#5f6b68;--line:#dde4e2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif}
+main{max-width:430px;margin:auto;padding:28px 24px 100px}
+h1{font-size:1.6rem;margin:12px 0 4px}h2{font-size:1.1rem;margin:22px 0 10px}small,.mut{color:var(--mut)}
+button,input{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 16px}
+.row{display:flex;gap:10px;overflow-x:auto;margin:14px 0}
+.chip{border:0;border-radius:99px;white-space:nowrap;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.chip.on,.cta{background:var(--a);color:var(--card);border:0}.cta{width:100%;padding:16px;margin-top:18px;font-weight:600}
+.link{border:0;background:none;color:var(--a);padding:8px 0}
+.card{display:flex;gap:14px;align-items:center;width:100%;text-align:left;border:0;border-radius:18px;margin-bottom:12px;box-shadow:0 2px 10px #0000000d}
+.card>span{flex:1}.card small{display:block}
+.thumb{flex:none!important;width:64px;height:64px;border-radius:12px;background:var(--a);color:var(--card);display:grid;place-items:center;font:1.8rem 'Klee One',serif}
+.hero{display:block;width:calc(100% + 48px);margin:-28px -24px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.stats div{background:var(--card);border-radius:16px;padding:16px}.stats b{display:block;font-size:1.2rem}
+.ava{width:88px;height:88px;border-radius:50%;background:color-mix(in srgb,var(--a) 14%,transparent);color:var(--a);display:grid;place-items:center;font-weight:700;font-size:1.4rem;margin:auto}
+.head{display:flex;justify-content:space-between;align-items:center}.head .ava{width:46px;height:46px;font-size:1rem;margin:0}
+.search{width:100%;margin-top:14px}.tengah{text-align:center}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line)}nav:empty{display:none}
+nav button{flex:1;border:0;background:none;color:var(--mut);font-size:.75rem;padding:10px 0 14px}nav button.on{color:var(--a)}
+nav svg{display:block;margin:0 auto 4px}
+.k{font-family:'Klee One',serif}.soal{font-size:3.5rem;text-align:center;background:var(--card);border-radius:18px;padding:32px 10px;margin:14px 0}
+.ops{display:grid;gap:10px}.benar{background:#1d7a4c;color:#fff}.salah{background:#b8321f;color:#fff}
 progress{width:100%;accent-color:var(--a)}
 </style>
 </head>
@@ -30,56 +38,94 @@ progress{width:100%;accent-color:var(--a)}
 <main id="v"></main><nav id="nav"></nav>
 <script src="materi.js"></script>
 <script>
-const $=id=>document.getElementById(id);
-const simpan=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const ambil=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
-const WARNA={Merah:["#b8321f","#fbfaf5","#1c2433","#e3b9a8"],Biru:["#24508f","#f7f9fc","#17213d","#b9cbe6"],Hijau:["#2b6b4a","#f8faf6","#1b2b22","#bcd5c3"],Gelap:["#ff8a73","#141a28","#e9edf8","#38425c"]};
+const WARNA={Hijau:["#206e5c","#f4f7f6","#14201d","#ffffff","#5f6b68","#dde4e2"],Merah:["#b8321f","#fbfaf5","#1c2433","#ffffff","#666b77","#eadbd5"],Biru:["#24508f","#f5f7fc","#17213d","#ffffff","#5b6580","#d8e0ee"],Gelap:["#6fc2aa","#101816","#e8f0ee","#1a2522","#9aaba6","#2c3a36"]};
 const R=[["a i u e o","あいうえお","アイウエオ"],["ka ki ku ke ko","かきくけこ","カキクケコ"],["sa shi su se so","さしすせそ","サシスセソ"],["ta chi tsu te to","たちつてと","タチツテト"],["na ni nu ne no","なにぬねの","ナニヌネノ"],["ha hi fu he ho","はひふへほ","ハヒフヘホ"],["ma mi mu me mo","まみむめも","マミムメモ"],["ya yu yo","やゆよ","ヤユヨ"],["ra ri ru re ro","らりるれろ","ラリルレロ"],["wa wo n","わをん","ワヲン"]];
 const kana=n=>R.flatMap(r=>r[0].split(" ").map((o,i)=>[r[n][i],o]));
 // tiap dek: [yang ditanya, jawaban, keterangan]
-const DEK={"Hiragana":kana(1),"Katakana":kana(2)};
-MATERI.N5.forEach((b,i)=>{DEK[`Kotoba bab ${i+1}`]=b.kotoba.map(x=>[x[0],x[2],x[1]]);DEK[`Kanji bab ${i+1}`]=b.kanji.map(x=>[x[0],x[2],x[1]])});
-let tab="Belajar",buka="Hiragana",warna=ambil("warna","Merah"),lulus=ambil("lulus",{}),timer;
+const tambah=(n,huruf,romaji)=>[...huruf].map((c,i)=>[c,romaji.split(" ")[i]]);
+const DEK={Kana:{Dasar:{Hiragana:kana(1),Katakana:kana(2)},
+"Tenten dan maru":{Hiragana:tambah(1,"がぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽ","ga gi gu ge go za ji zu ze zo da ji zu de do ba bi bu be bo pa pi pu pe po"),Katakana:tambah(2,"ガギグゲゴザジズゼゾダヂヅデドバビブベボパピプペポ","ga gi gu ge go za ji zu ze zo da ji zu de do ba bi bu be bo pa pi pu pe po")}},N5:{},N4:{},N3:{},N2:{},N1:{}};
+const gab=(s,r)=>s.split(" ").map((c,i)=>[c,r.split(" ")[i]]);
+const YR="kya kyu kyo sha shu sho cha chu cho nya nyu nyo hya hyu hyo mya myu myo rya ryu ryo gya gyu gyo ja ju jo bya byu byo pya pyu pyo";
+DEK.Kana.Gabungan={Hiragana:gab("きゃ きゅ きょ しゃ しゅ しょ ちゃ ちゅ ちょ にゃ にゅ にょ ひゃ ひゅ ひょ みゃ みゅ みょ りゃ りゅ りょ ぎゃ ぎゅ ぎょ じゃ じゅ じょ びゃ びゅ びょ ぴゃ ぴゅ ぴょ",YR),Katakana:gab("キャ キュ キョ シャ シュ ショ チャ チュ チョ ニャ ニュ ニョ ヒャ ヒュ ヒョ ミャ ミュ ミョ リャ リュ リョ ギャ ギュ ギョ ジャ ジュ ジョ ビャ ビュ ビョ ピャ ピュ ピョ",YR)};
+["N5","N4"].forEach(l=>MATERI[l].forEach((b,i)=>{DEK[l][b.judul]={Kotoba:b.kotoba.map(x=>[x[0],x[2],x[1]]),Kanji:b.kanji.map(x=>[x[0],x[2],x[1]]),Bunpou:b.bunpou||BUNPOU[i],Kaiwa:b.kaiwa.map(x=>[x[1],x[2],x[0]])}}));
+let tab="Belajar",layar="",sel=["N5",null,null],warna=ambil("warna","Hijau"),nama=ambil("nama",""),lulus=ambil("lulus",{}),salah=ambil("salah",{}),streak=ambil("streak",{t:"",n:0}),ulang=false,timer;
+const hari=m=>new Date(Date.now()-m*864e5).toDateString();
+const bobot=a=>a.map(x=>[Math.pow(Math.random(),1/(1+(salah[x[0]+x[1]]?.n||0))),x]).sort((p,q)=>q[0]-p[0]).slice(0,10).map(p=>p[1]);
 const acak=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+const aman=t=>String(t).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
+const inisial=()=>aman((nama||"M").split(" ").map(w=>w[0]).slice(0,2).join("").toUpperCase());
 function suara(t){if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";speechSynthesis.cancel();speechSynthesis.speak(u)}
-function tema(){["--a","--bg","--ink","--line"].forEach((n,i)=>document.documentElement.style.setProperty(n,(WARNA[warna]||WARNA.Merah)[i]))}
+function tema(){["--a","--bg","--ink","--card","--mut","--line"].forEach((n,i)=>document.documentElement.style.setProperty(n,(WARNA[warna]||WARNA.Hijau)[i]))}
 function btn(w,html,on,aksi,cls){const b=document.createElement("button");b.innerHTML=html;b.className=(cls||"")+(on?" on":"");b.onclick=aksi;w.appendChild(b);return b}
-function el(tag,html,cls){const e=document.createElement(tag);e.innerHTML=html||"";if(cls)e.className=cls;$("v").appendChild(e);return e}
-function pilihDek(){const w=el("div","","row");Object.keys(DEK).forEach(n=>btn(w,n+(lulus[n]?" (lulus)":""),n===buka,()=>{buka=n;render()}))}
+function el(tag,html,cls,w){const e=document.createElement(tag);e.innerHTML=html||"";if(cls)e.className=cls;(w||$("v")).appendChild(e);return e}
+const gunung=()=>`<svg class="hero" viewBox="0 0 390 260" aria-hidden="true"><rect width="390" height="260" fill="#d5e8d8"/><circle cx="308" cy="66" r="38" fill="#f2a541"/><path fill="var(--a)" opacity=".6" d="M0 170L78 92 150 160 228 62 312 150 390 108V260H0Z"/><path fill="var(--a)" d="M0 218L78 164 150 212 228 144 312 214 390 182V260H0Z"/></svg>`;
+const IKON={Belajar:"M3 18L9 7l4 7 2-3 6 7Z",Quiz:"M6 3h12v18l-6-4-6 4Z",Versus:"M5 20v-7M12 20V4M19 20v-11",Profil:"M12 4a4 4 0 100 8 4 4 0 000-8ZM4 21c1-7 15-7 16 0"};
+const kartu=(w,ikon,judul,sub,aksi)=>btn(w,`<span class="thumb">${ikon}</span><span><b>${judul}</b><small>${sub}</small></span><b class="mut">&rsaquo;</b>`,false,aksi,"card");
+const mulai=()=>{ulang=false;tanya(acak(bobot(DEK[sel[0]][sel[1]][sel[2]])),0,0,[])};
+const latihSalah=()=>{ulang=true;tanya(acak(Object.values(salah)).slice(0,10).map(v=>Object.assign([...v.x],{asal:v.asal})),0,0,[])};
+const buka=(l,b)=>{sel=[l,b,Object.keys(DEK[l][b])[0]];layar="detail";render();scrollTo(0,0)};
 function render(){
-  clearTimeout(timer);clearInterval(timer);
-  $("v").innerHTML="";$("nav").innerHTML="";
-  ["Belajar","Quiz","Versus","Profil"].forEach(t=>btn($("nav"),t,t===tab,()=>{tab=t;render()}));
-  el("h1",tab);
+  clearTimeout(timer);clearInterval(timer);$("v").innerHTML="";$("nav").innerHTML="";
+  if(!nama){
+    el("div",gunung()+`<p><small>MASU</small></p><h1>Belajar bahasa Jepang</h1><p class="mut">Kana, kotoba, kanji, dan kaiwa. Sedikit demi sedikit, tiap hari.</p>`);
+    const i=el("input","","search");i.placeholder="Nama kamu";
+    btn($("v"),"Mulai",false,()=>{nama=i.value.trim()||"Teman";simpan("nama",nama);render()},"cta");return;
+  }
+  if(layar==="detail")return detail();
+  Object.keys(IKON).forEach(t=>btn($("nav"),`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="${IKON[t]}"/></svg>${t}`,t===tab,()=>{tab=t;render()}));
   if(tab==="Belajar"){
-    pilihDek();
-    DEK[buka].forEach(x=>btn($("v"),`<big>${x[0]}</big><span>${x[2]?x[2]+", "+x[1]:x[1]}</span>`,false,()=>suara(x[2]&&buka.startsWith("Kanji")?x[2]:x[0]),"item"));
-    const m=buka.match(/bab (\d)/);
-    if(m){const b=MATERI.N5[m[1]-1];el("h2","Kaiwa "+b.judul);b.kaiwa.forEach(k=>btn($("v"),`<span><small>${k[0]}</small><br><span class="k">${k[1]}</span><br><small>${k[2]}</small></span>`,false,()=>suara(k[1]),"item"))}
+    el("div",`<span><small>Selamat belajar</small><h1>${aman(nama)}</h1></span><span class="ava">${inisial()}</span>`,"head");
+    const cari=el("input","","search");cari.placeholder="Cari bab atau kata";
+    const chip=el("div","","row");Object.keys(DEK).forEach(l=>btn(chip,l,l===sel[0],()=>{sel=[l];render()},"chip"));
+    const daftar=el("div");
+    const isi=()=>{daftar.innerHTML="";const q=cari.value.toLowerCase();
+      const bab=Object.keys(DEK[sel[0]]).filter(b=>(b+JSON.stringify(DEK[sel[0]][b])).toLowerCase().includes(q));
+      if(!bab.length)el("p",q?"Tidak ketemu.":sel[0]+" belum diisi.","mut",daftar);
+      bab.forEach(b=>kartu(daftar,Object.values(DEK[sel[0]][b])[0][0][0][0],b,Object.keys(DEK[sel[0]][b]).join(", "),()=>buka(sel[0],b)))};
+    cari.oninput=isi;isi();
   }else if(tab==="Quiz"){
-    pilihDek();el("p","Maksimal 10 soal, 10 detik per soal. Lulus kalau benar minimal 80%.");
-    btn($("v"),"Mulai quiz",true,()=>tanya(acak(DEK[buka]).slice(0,10),0,0,[]));
-  }else if(tab==="Versus")el("p","Versus belum aktif. Tahap ini butuh database online.");
-  else{el("h2","Warna");const w=el("div","","row");Object.keys(WARNA).forEach(n=>btn(w,n,n===warna,()=>{warna=n;simpan("warna",n);tema();render()}))}
+    el("h1","Quiz");el("p","10 soal, ada timer. Pilih latihan cepat.","mut");
+    if(Object.keys(salah).length)kartu($("v"),"復","Latih yang salah",Object.keys(salah).length+" soal",latihSalah);
+    ["Kana","N5","N4"].forEach(l=>kartu($("v"),l==="Kana"?"あ":l,"Acak "+l,"Bab dipilih acak",()=>{const b=acak(Object.keys(DEK[l]))[0];sel=[l,b,acak(Object.keys(DEK[l][b]))[0]];mulai()}));
+  }else if(tab==="Versus"){el("h1","Versus");el("p","Belum aktif. Butuh database online.","mut");
+  }else{
+    el("div",`<div class="ava">${inisial()}</div><h1>${aman(nama)}</h1><small>Belajar bahasa Jepang</small>`,"tengah");
+    el("div",`<div><b>${streak.t===hari(0)||streak.t===hari(1)?streak.n:0}</b><small>Hari beruntun</small></div><div><b>${Object.keys(lulus).length}</b><small>Lulus</small></div><div><b>${Object.keys(salah).length}</b><small>Diulang</small></div>`,"stats");
+    el("h2","Warna");const w=el("div","","row");Object.keys(WARNA).forEach(n=>btn(w,n,n===warna,()=>{warna=n;simpan("warna",n);tema();render()},"chip"));
+    btn($("v"),"Ubah nama",false,()=>{nama="";render()},"link");
+  }
+}
+function detail(){
+  const [l,b,bag]=sel,isi=DEK[l][b];
+  el("div",gunung());btn($("v"),"&larr; Kembali",false,()=>{layar="";sel=[l];render()},"link");
+  el("h1",b);el("small",l);
+  el("div",Object.keys(isi).slice(0,3).map(k=>`<div><b>${isi[k].length}</b><small>${k}</small></div>`).join(""),"stats");
+  const chip=el("div","","row");Object.keys(isi).forEach(k=>btn(chip,k+(lulus[[l,b,k].join()]?" (lulus)":""),k===bag,()=>{sel[2]=k;render()},"chip"));
+  isi[bag].forEach(x=>btn($("v"),`<span><b class="k">${x[0]}</b><small>${x[2]?x[2]+" · ":""}${x[1]}</small></span>`,false,()=>suara(bag==="Kanji"||bag==="Bunpou"?x[2]:x[0]),"card"));
+  btn($("v"),"Mulai quiz",false,mulai,"cta");
 }
 function tanya(soal,n,skor,keliru){
-  $("v").innerHTML="";
+  $("v").innerHTML="";$("nav").innerHTML="";btn($("v"),"Keluar",false,render,"link");
   if(n===soal.length){
-    if(skor/n>=.8){lulus[buka]=true;simpan("lulus",lulus)}
+    if(!ulang&&skor/n>=.8){lulus[sel.join()]=true;simpan("lulus",lulus)}
+    if(streak.t!==hari(0)){streak={t:hari(0),n:streak.t===hari(1)?streak.n+1:1};simpan("streak",streak)}
     el("h2",`Benar ${skor} dari ${n}`);el("p",keliru.length?"Ulangi: "+keliru.map(x=>`${x[0]} (${x[1]})`).join(", "):"Semua benar.");
     btn($("v"),"Selesai",true,render);return;
   }
-  const s=soal[n],akhir=Date.now()+10000;let selesai=false;
+  const s=soal[n],asal=s.asal||sel.slice(),detik=asal[2]==="Kaiwa"?15:10,akhir=Date.now()+detik*1000;let selesai=false;
   el("p",`Soal ${n+1}/${soal.length}, benar ${skor}`);
-  const bar=el("progress");bar.max=10;bar.value=10;
+  const bar=el("progress");bar.max=detik;bar.value=detik;
   el("div",s[0],"soal k");const w=el("div","","ops");
-  const pil=acak([s[1],...acak(DEK[buka].map(x=>x[1]).filter(a=>a!==s[1])).slice(0,3)]);
+  const pil=acak([s[1],...acak([...new Set(DEK[asal[0]][asal[1]][asal[2]].map(x=>x[1]))].filter(a=>a!==s[1])).slice(0,3)]);
   const tb=pil.map(p=>btn(w,p,false,()=>jawab(p)));
   function jawab(p){
     if(selesai)return;selesai=true;clearInterval(timer);
     const ok=p===s[1]&&Date.now()<=akhir;
     pil.forEach((x,i)=>{if(x===s[1])tb[i].className="benar";else if(x===p)tb[i].className="salah"});
-    if(!ok)keliru.push(s);
+    const id=s[0]+s[1];
+    if(!ok){keliru.push(s);salah[id]={x:[s[0],s[1],s[2]],asal,n:(salah[id]?.n||0)+1}}else if(salah[id]&&--salah[id].n<=0)delete salah[id];
+    simpan("salah",salah);
     timer=setTimeout(()=>tanya(soal,n+1,skor+(ok?1:0),keliru),1200);
   }
   timer=setInterval(()=>{const t=(akhir-Date.now())/1000;bar.value=t;if(t<=0)jawab(null)},100);
