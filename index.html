@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Belajar Kana</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#23386b">
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f7;--card:#fff;--ink:#17213d;--ai:#23386b;--aiText:#fff;--shu:#c93a27;--ok:#1d7a4c;--line:#c3cbe0;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#10162a;--card:#1a2340;--ink:#e9edf8;--ai:#9db2ee;--aiText:#10162a;--shu:#ff7b66;--ok:#5fd09a;--line:#354269;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:16px}
+h1{font-size:1.4rem;color:var(--ai)}
+button,select{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:10px 14px;cursor:pointer}
+button.on{background:var(--ai);color:var(--aiText)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.kana{font-family:'Klee One',serif}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.grid button{padding:8px 0}.grid b{display:block;font-size:1.8rem}
+.soal{font-size:7rem;text-align:center;background:var(--card);border:2px solid var(--shu);margin:12px 0}
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ops button{font-size:1.3rem;padding:18px}
+button.benar{background:var(--ok);color:var(--bg)}button.salah{background:var(--shu);color:var(--bg)}
+progress{width:100%;accent-color:var(--shu)}
+</style>
+</head>
+<body>
+<main>
+<h1>Belajar Kana</h1>
+<div class="row" id="nav"></div>
+<div id="view"></div>
+</main>
+<script>
+const R=[["a i u e o","あいうえお","アイウエオ"],["ka ki ku ke ko","かきくけこ","カキクケコ"],["sa shi su se so","さしすせそ","サシスセソ"],["ta chi tsu te to","たちつてと","タチツテト"],["na ni nu ne no","なにぬねの","ナニヌネノ"],["ha hi fu he ho","はひふへほ","ハヒフヘホ"],["ma mi mu me mo","まみむめも","マミムメモ"],["ya yu yo","やゆよ","ヤユヨ"],["ra ri ru re ro","らりるれろ","ラリルレロ"],["wa wo n","わをん","ワヲン"]];
+const JUMLAH=10, DETIK=10;
+let tab="Belajar", huruf=1, batas=R.length, salah={}, timer;
+try{salah=JSON.parse(localStorage.getItem("salah"))||{}}catch(e){}
+const $=id=>document.getElementById(id);
+const data=n=>R.slice(0,n).flatMap(r=>r[0].split(" ").map((o,i)=>({k:r[huruf][i],r:o,baris:r})));
+const acak=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+function suara(t){if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";speechSynthesis.cancel();speechSynthesis.speak(u)}
+function tombol(wadah,teks,aktif,aksi){const b=document.createElement("button");b.innerHTML=teks;if(aktif)b.className="on";b.onclick=aksi;wadah.appendChild(b);return b}
+function render(){
+  clearInterval(timer);
+  $("nav").innerHTML="";
+  for(const t of ["Belajar","Quiz"])tombol($("nav"),t,t===tab,()=>{tab=t;render()});
+  const v=$("view");v.innerHTML='<div class="row" id="jenis"></div><div id="isi"></div>';
+  ["Hiragana","Katakana"].forEach((n,i)=>tombol($("jenis"),n,huruf===i+1,()=>{huruf=i+1;render()}));
+  if(tab==="Belajar"){
+    $("isi").innerHTML="<p>Ketuk huruf untuk dengar bacanya.</p><div class='grid'></div>";
+    const g=$("isi").lastChild;
+    R.forEach(r=>{const o=r[0].split(" ");o.forEach((x,i)=>{const b=tombol(g,`<b class="kana">${r[huruf][i]}</b>${x}`,false,()=>suara(r[huruf][i]));if(i===0)b.style.gridColumnStart=1})});
+  }else{
+    $("isi").innerHTML=`<p>${JUMLAH} soal, ${DETIK} detik per soal.</p><label>Sampai baris <select id="batas">${R.map((r,i)=>`<option value="${i+1}">${r[0]}</option>`).join("")}</select></label><div class="row"></div>`;
+    $("batas").value=batas;$("batas").onchange=e=>batas=+e.target.value;
+    tombol($("isi").lastChild,"Mulai quiz",true,mulai);
+  }
+}
+function mulai(){
+  const semua=data(batas);
+  // huruf yang sering salah lebih besar peluangnya muncul
+  const soal=semua.map(x=>[Math.pow(Math.random(),1/(1+(salah[x.k]||0))),x]).sort((a,b)=>b[0]-a[0]).slice(0,JUMLAH).map(p=>p[1]);
+  while(soal.length<JUMLAH)soal.push(semua[Math.floor(Math.random()*semua.length)]);
+  tanya(acak(soal),semua,0,0,[]);
+}
+function tanya(soal,semua,n,skor,keliru){
+  if(n===soal.length)return hasil(skor,soal.length,keliru);
+  const s=soal[n], el=$("isi");
+  el.innerHTML=`<p>Soal ${n+1}/${soal.length}, benar ${skor}. Sisa <span id="sisa">${DETIK}</span> detik</p><progress id="bar" max="${DETIK}" value="${DETIK}"></progress><div class="soal kana">${s.k}</div><div class="ops"></div>`;
+  const pilihan=acak([s,...acak(semua.filter(x=>x.r!==s.r)).slice(0,3)]);
+  const akhir=Date.now()+DETIK*1000;
+  let selesai=false;
+  const tombolnya=pilihan.map(p=>tombol(el.lastChild,p.r,false,()=>jawab(p)));
+  function jawab(p){
+    if(selesai)return;selesai=true;clearInterval(timer);
+    const benar=!!p&&p.r===s.r&&Date.now()<=akhir;
+    pilihan.forEach((x,i)=>{if(x.r===s.r)tombolnya[i].className="benar";else if(x===p)tombolnya[i].className="salah"});
+    if(benar){if(salah[s.k])salah[s.k]--}else{salah[s.k]=(salah[s.k]||0)+1;keliru.push(s)}
+    try{localStorage.setItem("salah",JSON.stringify(salah))}catch(e){}
+    suara(s.k);
+    timer=setTimeout(()=>tanya(soal,semua,n+1,skor+(benar?1:0),keliru),1200);
+  }
+  timer=setInterval(()=>{const t=Math.max(0,(akhir-Date.now())/1000);$("bar").value=t;$("sisa").textContent=Math.ceil(t);if(t===0)jawab(null)},100);
+}
+function hasil(skor,total,keliru){
+  $("isi").innerHTML=`<h2>Benar ${skor} dari ${total}</h2><p>${keliru.length?"Ulangi: "+keliru.map(x=>`<span class="kana">${x.k}</span> (${x.r})`).join(", "):"Semua benar, mantap!"}</p><div class="row"></div>`;
+  tombol($("isi").lastChild,"Main lagi",true,mulai);
+}
+render();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>
