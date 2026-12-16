@@ -38,6 +38,9 @@ progress{width:100%;accent-color:var(--a)}
 <main id="v"></main><nav id="nav"></nav>
 <script src="materi.js"></script>
 <script>
+const $=id=>document.getElementById(id);
+const simpan=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const ambil=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const WARNA={Hijau:["#206e5c","#f4f7f6","#14201d","#ffffff","#5f6b68","#dde4e2"],Merah:["#b8321f","#fbfaf5","#1c2433","#ffffff","#666b77","#eadbd5"],Biru:["#24508f","#f5f7fc","#17213d","#ffffff","#5b6580","#d8e0ee"],Gelap:["#6fc2aa","#101816","#e8f0ee","#1a2522","#9aaba6","#2c3a36"]};
 const R=[["a i u e o","あいうえお","アイウエオ"],["ka ki ku ke ko","かきくけこ","カキクケコ"],["sa shi su se so","さしすせそ","サシスセソ"],["ta chi tsu te to","たちつてと","タチツテト"],["na ni nu ne no","なにぬねの","ナニヌネノ"],["ha hi fu he ho","はひふへほ","ハヒフヘホ"],["ma mi mu me mo","まみむめも","マミムメモ"],["ya yu yo","やゆよ","ヤユヨ"],["ra ri ru re ro","らりるれろ","ラリルレロ"],["wa wo n","わをん","ワヲン"]];
 const kana=n=>R.flatMap(r=>r[0].split(" ").map((o,i)=>[r[n][i],o]));
