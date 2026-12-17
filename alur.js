@@ -8,6 +8,7 @@ function tahapAlur(){
     ["Kalimat pertama","Kenalan, benda, tempat, waktu.",bab("N5",0,5)],
     ["N5 lanjutan","Kegiatan sehari-hari dan bentuk kata kerja.",bab("N5",5)],
     ["Praktik harian","Konbini, restoran, jalan, klinik.",bab("Harian")],
+    ["Kosakata","Perbanyak kata per tema.",bab("Kosakata")],
     ["N4","Kalimat yang lebih lengkap dan bahasa sopan.",bab("N4")],
     ["Bahasa gaul","Ngobrol santai sama teman.",bab("Gaul")],
     ["N3","Menyampaikan pendapat dan dugaan.",bab("N3")]];

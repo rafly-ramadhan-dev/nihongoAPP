@@ -67,6 +67,7 @@ button:disabled{opacity:.5}
 <body>
 <main id="v"></main><nav id="nav"></nav>
 <script src="materi.js"></script>
+<script src="kosakata.js"></script>
 <script src="config.js"></script>
 <script src="versus.js"></script>
 <script src="room.js"></script>
@@ -81,11 +82,12 @@ const kana=n=>R.flatMap(r=>r[0].split(" ").map((o,i)=>[r[n][i],o]));
 // tiap dek: [yang ditanya, jawaban, keterangan]
 const tambah=(n,huruf,romaji)=>[...huruf].map((c,i)=>[c,romaji.split(" ")[i]]);
 const DEK={Kana:{Dasar:{Hiragana:kana(1),Katakana:kana(2)},
-"Tenten dan maru":{Hiragana:tambah(1,"がぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽ","ga gi gu ge go za ji zu ze zo da ji zu de do ba bi bu be bo pa pi pu pe po"),Katakana:tambah(2,"ガギグゲゴザジズゼゾダヂヅデドバビブベボパピプペポ","ga gi gu ge go za ji zu ze zo da ji zu de do ba bi bu be bo pa pi pu pe po")}},Gaul:{},Harian:{},N5:{},N4:{},N3:{},N2:{},N1:{}};
+"Tenten dan maru":{Hiragana:tambah(1,"がぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽ","ga gi gu ge go za ji zu ze zo da ji zu de do ba bi bu be bo pa pi pu pe po"),Katakana:tambah(2,"ガギグゲゴザジズゼゾダヂヅデドバビブベボパピプペポ","ga gi gu ge go za ji zu ze zo da ji zu de do ba bi bu be bo pa pi pu pe po")}},Gaul:{},Harian:{},Kosakata:{},N5:{},N4:{},N3:{},N2:{},N1:{}};
 const gab=(s,r)=>s.split(" ").map((c,i)=>[c,r.split(" ")[i]]);
 const YR="kya kyu kyo sha shu sho cha chu cho nya nyu nyo hya hyu hyo mya myu myo rya ryu ryo gya gyu gyo ja ju jo bya byu byo pya pyu pyo";
 DEK.Kana.Gabungan={Hiragana:gab("きゃ きゅ きょ しゃ しゅ しょ ちゃ ちゅ ちょ にゃ にゅ にょ ひゃ ひゅ ひょ みゃ みゅ みょ りゃ りゅ りょ ぎゃ ぎゅ ぎょ じゃ じゅ じょ びゃ びゅ びょ ぴゃ ぴゅ ぴょ",YR),Katakana:gab("キャ キュ キョ シャ シュ ショ チャ チュ チョ ニャ ニュ ニョ ヒャ ヒュ ヒョ ミャ ミュ ミョ リャ リュ リョ ギャ ギュ ギョ ジャ ジュ ジョ ビャ ビュ ビョ ピャ ピュ ピョ",YR)};
 ["Gaul","Harian","N5","N4","N3"].forEach(l=>MATERI[l].forEach((b,i)=>{DEK[l][b.judul]={Kotoba:b.kotoba.map(x=>[x[0],x[2],x[1]]),...(b.kanji&&{Kanji:b.kanji.map(x=>[x[0],x[2],x[1]])}),Bunpou:b.bunpou||BUNPOU[i],Kaiwa:b.kaiwa.map(x=>[x[1],x[2],x[0]])}}));
+MATERI.Kosakata.forEach(b=>DEK.Kosakata[b.judul]={Kotoba:b.kotoba.map(x=>[x[0],x[2],x[1]])});
 let tab="Alur",layar="",sel=["N5",null,null],warna=ambil("warna","Hijau"),nama=ambil("nama",""),lulus=ambil("lulus",{}),salah=ambil("salah",{}),streak=ambil("streak",{t:"",n:0}),ulang=false,akhirVs=null,timer,jumlah=ambil("jumlah",10);
 const waktu=(s,opsi)=>Math.min(30,Math.max(10,Math.round(9+(s.length+Math.max(...opsi.map(o=>String(o).length))/4)*.7)));
 function pilihJumlah(){el("p","Jumlah soal","mut");const w=el("div","","row");[5,10,20,30,50].forEach(n=>btn(w,n,n===jumlah,()=>{jumlah=n;simpan("jumlah",n);render()},"chip"))}
@@ -128,7 +130,7 @@ function render(){
   }else if(tab==="Quiz"){
     el("h1","Quiz");el("p","Waktu tiap soal menyesuaikan panjangnya, 10 sampai 30 detik.","mut");pilihJumlah();
     if(Object.keys(salah).length)kartu($("v"),"復","Latih yang salah",Object.keys(salah).length+" soal",latihSalah);
-    const q=el("div","","daftar");["Kana","Gaul","Harian","N5","N4","N3"].forEach(l=>kartu(q,l==="Kana"?"あ":l==="Gaul"?"草":l==="Harian"?"日":l,"Acak "+l,"Campuran dari semua bab",()=>{ulang=true;tanya(acak(campur(l)).slice(0,jumlah),0,0,[])}));
+    const q=el("div","","daftar");["Kana","Kosakata","Gaul","Harian","N5","N4","N3"].forEach(l=>kartu(q,l==="Kana"?"あ":l==="Gaul"?"草":l==="Harian"?"日":l==="Kosakata"?"語":l,"Acak "+l,"Campuran dari semua bab",()=>{ulang=true;tanya(acak(campur(l)).slice(0,jumlah),0,0,[])}));
   }else if(tab==="Versus"){halamanVersus();
   }else{
     el("div",`<div class="ava">${inisial()}</div><h1>${aman(nama)}</h1><small>Belajar bahasa Jepang</small>`,"tengah");
@@ -160,7 +162,10 @@ function tanya(soal,n,skor,keliru){
   const detik=waktu(s[0],pil),akhir=Date.now()+detik*1000;let selesai=false;
   el("p",`Soal ${n+1}/${soal.length}, benar ${skor}`);
   const bar=el("progress");bar.max=detik;bar.value=detik;
-  el("div",s[0],"soal k");const w=el("div","","ops");
+  el("div",s[0],"soal k");
+  const ucap=String((asal[2]==="Bunpou"||asal[2]==="Kanji")&&s[2]?s[2]:s[0]).replace(/[〜()（）]/g,"");
+  btn($("v"),"Dengarkan",false,()=>suara(ucap),"chip");
+  if(asal[2]==="Kaiwa")suara(ucap);const w=el("div","","ops");
     const tb=pil.map(p=>btn(w,p,false,()=>jawab(p)));
   function jawab(p){
     if(selesai)return;selesai=true;clearInterval(timer);

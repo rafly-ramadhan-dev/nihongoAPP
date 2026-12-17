@@ -1,0 +1,27 @@
+// Format: "kana:arti,..." (romaji dibuat otomatis). Tambah kata cukup di sini.
+const TEMA={
+"Keluarga dan orang":"かぞく:keluarga,そふ:kakek,そぼ:nenek,おじ:paman,おば:bibi,いとこ:sepupu,おっと:suami,つま:istri,むすこ:anak laki-laki,むすめ:anak perempuan,まご:cucu,あかちゃん:bayi,おとな:orang dewasa,わかもの:anak muda,としより:orang tua lansia,となりのひと:tetangga,しりあい:kenalan,こいびと:pacar,しんゆう:sahabat,なかま:rekan",
+"Tubuh":"かお:wajah,め:mata,みみ:telinga,はな:hidung,くち:mulut,は:gigi,した:lidah,かみ:rambut,くび:leher,かた:bahu,うで:lengan,て:tangan,ゆび:jari,むね:dada,せなか:punggung,おなか:perut,こし:pinggang,あし:kaki,ひざ:lutut,ほね:tulang,ち:darah,しんぞう:jantung",
+"Makanan":"こめ:beras,しお:garam,さとう:gula,しょうゆ:kecap asin,あぶら:minyak,とうふ:tahu,なっとう:natto,みそしる:sup miso,ぎゅうにく:daging sapi,とりにく:daging ayam,えび:udang,かい:kerang,たまねぎ:bawang bombay,にんじん:wortel,じゃがいも:kentang,とうがらし:cabai,くだもの:buah,いちご:stroberi,すいか:semangka,ぶどう:anggur,みかん:jeruk,もも:persik",
+"Rumah":"へや:kamar,だいどころ:dapur,おふろ:bak mandi,げんかん:pintu masuk,かいだん:tangga,にわ:halaman,やね:atap,かべ:dinding,ゆか:lantai,まくら:bantal,ふとん:kasur lipat,かがみ:cermin,れいぞうこ:kulkas,せんたくき:mesin cuci,そうじき:penyedot debu,さら:piring,はし:sumpit,なべ:panci,ほうちょう:pisau dapur,ごみばこ:tempat sampah",
+"Pakaian":"ふく:baju,くつ:sepatu,くつした:kaus kaki,ぼうし:topi,めがね:kacamata,うわぎ:jaket,したぎ:pakaian dalam,きもの:kimono,てぶくろ:sarung tangan,ゆびわ:cincin,さいふ:dompet,かさ:payung,シャツ:kemeja,ズボン:celana,スカート:rok,ネクタイ:dasi,マフラー:syal,サンダル:sandal",
+"Sekolah":"じゅぎょう:pelajaran,こうぎ:kuliah,しゅくだい:PR,しけん:ujian,せいせき:nilai,がくぶ:fakultas,きょうかしょ:buku pelajaran,えんぴつ:pensil,けしゴム:penghapus,こくばん:papan tulis,としょかん:perpustakaan,けんきゅう:penelitian,はっぴょう:presentasi,しつもん:pertanyaan,こたえ:jawaban,いみ:arti,れい:contoh,ふくしゅう:mengulang pelajaran,よしゅう:persiapan pelajaran,そつぎょうしき:wisuda",
+"Kerja":"しごと:pekerjaan,かいぎ:rapat,じむしょ:kantor,しゃちょう:direktur,ぶちょう:manajer,どうりょう:rekan kerja,きゅうりょう:gaji,ざんぎょう:lembur,しゅっちょう:dinas luar,めんせつ:wawancara,りれきしょ:daftar riwayat hidup,しょるい:dokumen,よてい:jadwal,しめきり:tenggat,れんらく:kabar/kontak,ほうこく:laporan,やくそく:janji,ひきうけます:menyanggupi",
+"Komputer dan HP":"パソコン:komputer,スマホ:ponsel,がめん:layar,じゅうでん:isi daya,でんち:baterai,けんさく:pencarian,とうろく:pendaftaran,ほぞん:simpan,さくじょ:hapus,そうしん:kirim,じゅしん:terima,せってい:pengaturan,アプリ:aplikasi,パスワード:kata sandi,メール:email,ファイル:berkas,インターネット:internet,キーボード:papan ketik",
+"Tempat":"びょういん:rumah sakit,ぎんこう:bank,ゆうびんきょく:kantor pos,こうばん:pos polisi,やおや:toko sayur,ほんや:toko buku,くすりや:apotek,びよういん:salon,こうじょう:pabrik,じんじゃ:kuil Shinto,おてら:kuil Buddha,くうこう:bandara,みなと:pelabuhan,しやくしょ:balai kota,たいしかん:kedutaan,えいがかん:bioskop,はくぶつかん:museum,いちば:pasar",
+"Alam":"そら:langit,たいよう:matahari,つき:bulan,ほし:bintang,くも:awan,かぜ:angin,かみなり:petir,にじ:pelangi,うみ:laut,なみ:ombak,しま:pulau,やま:gunung,かわ:sungai,みずうみ:danau,もり:hutan,いし:batu,すな:pasir,はな:bunga,は:daun,ね:akar",
+"Hewan":"どうぶつ:hewan,うし:sapi,うま:kuda,ぶた:babi,ひつじ:domba,やぎ:kambing,とり:burung,にわとり:ayam,あひる:bebek,さる:monyet,ぞう:gajah,とら:harimau,くま:beruang,へび:ular,かめ:kura-kura,かえる:katak,むし:serangga,ありんこ:semut,はち:lebah,ちょうちょう:kupu-kupu",
+"Kata kerja 1":"あるきます:berjalan,はしります:berlari,とびます:terbang,すわります:duduk,ならびます:berbaris,わらいます:tertawa,なきます:menangis,おこります:marah,よろこびます:senang hati,おどろきます:terkejut,つかれます:lelah,やすみます:istirahat,えらびます:memilih,さがします:mencari,みつけます:menemukan,なくします:kehilangan,ひろいます:memungut,すてます:membuang,はこびます:mengangkut,てつだいます:membantu",
+"Kata kerja 2":"つくります:membuat,あらいます:mencuci,きります:memotong,やきます:membakar,にます:merebus,まぜます:mencampur,おしえます:mengajar,しらべます:menyelidiki,おぼえます:menghafal,わすれます:lupa,くらべます:membandingkan,きめます:memutuskan,はじめます:memulai,おわります:selesai,つづけます:melanjutkan,やめます:berhenti,まもります:menjaga,こわれます:rusak,ふえます:bertambah,へります:berkurang",
+"Kata sifat":"ひろい:luas,せまい:sempit,おもい:berat,かるい:ringan,はやい:cepat,おそい:lambat,つよい:kuat,よわい:lemah,ふかい:dalam,あさい:dangkal,あつい:tebal,うすい:tipis,まるい:bulat,しかくい:persegi,やわらかい:lembut,かたい:keras,にがい:pahit,すっぱい:asam,しょっぱい:asin,くさい:bau",
+"Perasaan":"うれしい:senang,かなしい:sedih,さびしい:kesepian,こわい:takut,はずかしい:malu,くやしい:kesal karena gagal,なつかしい:rindu kenangan,うらやましい:iri,ねむい:mengantuk,めんどくさい:malas repot,あんしん:lega,しんぱい:khawatir,きんちょう:gugup,こうふん:bersemangat,まんぞく:puas,ふまん:tidak puas,きぼう:harapan,ゆうき:keberanian",
+"Waktu dan frekuensi":"おととい:kemarin lusa,あさって:lusa,せんしゅう:minggu lalu,こんしゅう:minggu ini,せんげつ:bulan lalu,らいげつ:bulan depan,きょねん:tahun lalu,ことし:tahun ini,らいねん:tahun depan,いつも:selalu,よく:sering,ときどき:kadang-kadang,たまに:sesekali,めったに:jarang sekali,さいきん:akhir-akhir ini,さっき:tadi,あとで:nanti,すぐ:segera,もうすぐ:sebentar lagi,まだ:belum/masih"};
+(()=>{
+  const R={};const isi=(k,r)=>{const a=r.split(" ");k.match(/.[ゃゅょぁぃぇぉ]?/g).forEach((c,i)=>R[c]=a[i])};
+  isi("あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんがぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽ","a i u e o ka ki ku ke ko sa shi su se so ta chi tsu te to na ni nu ne no ha hi fu he ho ma mi mu me mo ya yu yo ra ri ru re ro wa wo n ga gi gu ge go za ji zu ze zo da ji zu de do ba bi bu be bo pa pi pu pe po");
+  isi("きゃきゅきょしゃしゅしょちゃちゅちょにゃにゅにょひゃひゅひょみゃみゅみょりゃりゅりょぎゃぎゅぎょじゃじゅじょびゃびゅびょぴゃぴゅぴょ","kya kyu kyo sha shu sho cha chu cho nya nyu nyo hya hyu hyo mya myu myo rya ryu ryo gya gyu gyo ja ju jo bya byu byo pya pyu pyo");
+  isi("ふぁふぃふぇふぉてぃ","fa fi fe fo ti");
+  const hira=t=>t.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
+  const romaji=t=>{let o="",ganda=false;for(const c of hira(t).match(/.[ゃゅょぁぃぇぉ]?/g)){if(c==="っ"){ganda=true;continue}if(c==="ー"){o+=o.slice(-1);continue}const r=R[c]||c;o+=(ganda?r[0]:"")+r;ganda=false}return o};
+  MATERI.Kosakata=Object.entries(TEMA).map(([judul,s])=>({judul,kotoba:s.split(",").map(x=>{const [k,a]=x.split(":");return[k,romaji(k),a]})}));
+})();
