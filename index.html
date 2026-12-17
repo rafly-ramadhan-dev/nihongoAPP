@@ -52,6 +52,8 @@ nav svg{margin:0}
 <body>
 <main id="v"></main><nav id="nav"></nav>
 <script src="materi.js"></script>
+<script src="config.js"></script>
+<script src="versus.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const simpan=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -67,7 +69,7 @@ const gab=(s,r)=>s.split(" ").map((c,i)=>[c,r.split(" ")[i]]);
 const YR="kya kyu kyo sha shu sho cha chu cho nya nyu nyo hya hyu hyo mya myu myo rya ryu ryo gya gyu gyo ja ju jo bya byu byo pya pyu pyo";
 DEK.Kana.Gabungan={Hiragana:gab("きゃ きゅ きょ しゃ しゅ しょ ちゃ ちゅ ちょ にゃ にゅ にょ ひゃ ひゅ ひょ みゃ みゅ みょ りゃ りゅ りょ ぎゃ ぎゅ ぎょ じゃ じゅ じょ びゃ びゅ びょ ぴゃ ぴゅ ぴょ",YR),Katakana:gab("キャ キュ キョ シャ シュ ショ チャ チュ チョ ニャ ニュ ニョ ヒャ ヒュ ヒョ ミャ ミュ ミョ リャ リュ リョ ギャ ギュ ギョ ジャ ジュ ジョ ビャ ビュ ビョ ピャ ピュ ピョ",YR)};
 ["Gaul","N5","N4","N3"].forEach(l=>MATERI[l].forEach((b,i)=>{DEK[l][b.judul]={Kotoba:b.kotoba.map(x=>[x[0],x[2],x[1]]),...(b.kanji&&{Kanji:b.kanji.map(x=>[x[0],x[2],x[1]])}),Bunpou:b.bunpou||BUNPOU[i],Kaiwa:b.kaiwa.map(x=>[x[1],x[2],x[0]])}}));
-let tab="Belajar",layar="",sel=["N5",null,null],warna=ambil("warna","Hijau"),nama=ambil("nama",""),lulus=ambil("lulus",{}),salah=ambil("salah",{}),streak=ambil("streak",{t:"",n:0}),ulang=false,timer,jumlah=ambil("jumlah",10);
+let tab="Belajar",layar="",sel=["N5",null,null],warna=ambil("warna","Hijau"),nama=ambil("nama",""),lulus=ambil("lulus",{}),salah=ambil("salah",{}),streak=ambil("streak",{t:"",n:0}),ulang=false,akhirVs=null,timer,jumlah=ambil("jumlah",10);
 const waktu=(s,opsi)=>Math.min(30,Math.max(10,Math.round(9+(s.length+Math.max(...opsi.map(o=>String(o).length))/4)*.7)));
 function pilihJumlah(){el("p","Jumlah soal","mut");const w=el("div","","row");[5,10,20,30,50].forEach(n=>btn(w,n,n===jumlah,()=>{jumlah=n;simpan("jumlah",n);render()},"chip"))}
 const campur=l=>Object.entries(DEK[l]).flatMap(([b,o])=>Object.entries(o).flatMap(([k,a])=>a.map(x=>Object.assign([...x],{asal:[l,b,k]}))));
@@ -87,7 +89,7 @@ const mulai=()=>{ulang=false;tanya(acak(bobot(DEK[sel[0]][sel[1]][sel[2]])),0,0,
 const latihSalah=()=>{ulang=true;tanya(acak(Object.values(salah)).slice(0,jumlah).map(v=>Object.assign([...v.x],{asal:v.asal})),0,0,[])};
 const buka=(l,b)=>{sel=[l,b,Object.keys(DEK[l][b])[0]];layar="detail";render();scrollTo(0,0)};
 function render(){
-  clearTimeout(timer);clearInterval(timer);$("v").className="";$("v").innerHTML="";$("nav").innerHTML="";
+  clearTimeout(timer);clearInterval(timer);if(bersih){bersih();bersih=null}akhirVs=null;$("v").className="";$("v").innerHTML="";$("nav").innerHTML="";
   if(!nama){
     el("div",gunung()+`<p><small>MASU</small></p><h1>Belajar bahasa Jepang</h1><p class="mut">Kana, kotoba, kanji, dan kaiwa. Sedikit demi sedikit, tiap hari.</p>`);
     const i=el("input","","search");i.placeholder="Nama kamu";
@@ -109,7 +111,7 @@ function render(){
     el("h1","Quiz");el("p","Waktu tiap soal menyesuaikan panjangnya, 10 sampai 30 detik.","mut");pilihJumlah();
     if(Object.keys(salah).length)kartu($("v"),"復","Latih yang salah",Object.keys(salah).length+" soal",latihSalah);
     const q=el("div","","daftar");["Kana","Gaul","N5","N4","N3"].forEach(l=>kartu(q,l==="Kana"?"あ":l==="Gaul"?"草":l,"Acak "+l,"Campuran dari semua bab",()=>{ulang=true;tanya(acak(campur(l)).slice(0,jumlah),0,0,[])}));
-  }else if(tab==="Versus"){el("h1","Versus");el("p","Belum aktif. Butuh database online.","mut");
+  }else if(tab==="Versus"){halamanVersus();
   }else{
     el("div",`<div class="ava">${inisial()}</div><h1>${aman(nama)}</h1><small>Belajar bahasa Jepang</small>`,"tengah");
     el("div",`<div><b>${streak.t===hari(0)||streak.t===hari(1)?streak.n:0}</b><small>Hari beruntun</small></div><div><b>${Object.keys(lulus).length}</b><small>Lulus</small></div><div><b>${Object.keys(salah).length}</b><small>Diulang</small></div>`,"stats");
@@ -129,13 +131,14 @@ function detail(){
 function tanya(soal,n,skor,keliru){
   $("v").className="kuis";$("v").innerHTML="";$("nav").innerHTML="";btn($("v"),"Keluar",false,render,"link");
   if(n===soal.length){
+    if(akhirVs){const f=akhirVs;akhirVs=null;return f(skor)}
     if(!ulang&&skor/n>=.8&&n>=Math.min(10,DEK[sel[0]][sel[1]][sel[2]].length)){lulus[sel.join()]=true;simpan("lulus",lulus)}
     if(streak.t!==hari(0)){streak={t:hari(0),n:streak.t===hari(1)?streak.n+1:1};simpan("streak",streak)}
     el("h2",`Benar ${skor} dari ${n}`);el("p",keliru.length?"Ulangi: "+keliru.map(x=>`${x[0]} (${x[1]})`).join(", "):"Semua benar.");
     btn($("v"),"Selesai",true,render);return;
   }
   const s=soal[n],asal=s.asal||sel.slice();
-  const pil=acak([s[1],...acak([...new Set(DEK[asal[0]][asal[1]][asal[2]].map(x=>x[1]))].filter(a=>a!==s[1])).slice(0,3)]);
+  const pil=s.pil||acak([s[1],...acak([...new Set(DEK[asal[0]][asal[1]][asal[2]].map(x=>x[1]))].filter(a=>a!==s[1])).slice(0,3)]);
   const detik=waktu(s[0],pil),akhir=Date.now()+detik*1000;let selesai=false;
   el("p",`Soal ${n+1}/${soal.length}, benar ${skor}`);
   const bar=el("progress");bar.max=detik;bar.value=detik;
