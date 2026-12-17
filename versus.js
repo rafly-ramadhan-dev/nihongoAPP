@@ -10,12 +10,12 @@ const muatFB=window.muatFB||(async()=>{
 function halamanVersus(){
   el("h1","Versus");el("p","10 soal, lawan acak. Benar terbanyak menang, kalau seri yang lebih cepat.","mut");
   if(typeof FIREBASE==="undefined"||!FIREBASE){el("p","Belum aktif: config.js belum diisi.","mut");return}
-  const w=el("div","","row");["Kana","Gaul","N5","N4","N3"].forEach(l=>btn(w,l,l===levelVs,()=>{levelVs=l;render()},"chip"));
-  btn($("v"),"Cari lawan",false,cari,"cta");
+  const w=el("div","","row");["Kana","Gaul","Harian","N5","N4","N3"].forEach(l=>btn(w,l,l===levelVs,()=>{levelVs=l;render()},"chip"));
+  btn($("v"),"Cari lawan acak (1 lawan 1)",false,cari,"cta");daftarRoom();
 }
 function layarVs(teks){$("v").innerHTML="";$("nav").innerHTML="";el("h1","Versus");el("p",teks,"mut");btn($("v"),"Keluar",false,render,"cta")}
 async function cari(){
-  let batal=false,stop=[];
+  if(bersih)bersih();let batal=false,stop=[];
   bersih=()=>{batal=true;stop.forEach(f=>f())};
   layarVs("Mencari lawan...");
   try{
@@ -40,7 +40,7 @@ async function cari(){
       if(!op||me.skor===undefined)return;
       if(op.skor===undefined){if(op.keluar)layarVs(`${aman(op.nama)} keluar. Skor kamu ${me.skor}.`);return}
       const d=me.skor-op.skor||op.waktu-me.waktu;
-      layarVs(`<b>${d>0?"Kamu menang!":d<0?"Kamu kalah.":"Seri."}</b><br>${aman(nama)}: ${me.skor} benar, ${me.waktu} detik<br>${aman(op.nama)}: ${op.skor} benar, ${op.waktu} detik`);
+      layarVs(`<b>${d>0?"Kamu menang!":d<0?"Kamu kalah.":"Seri."}</b>`);papan([me,op]);
     };
     stop.push(onValue(ref(db,"rooms/"+room),snap=>{
       data=snap.val();if(!data||!data.soal||batal)return;
